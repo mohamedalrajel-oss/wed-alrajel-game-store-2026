@@ -3,172 +3,190 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>متجر ود الراجل للألعاب</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>متجر ود الراجل</title>
 <style>
+:root{--gold:#edbd55;--bg:#090a0e;--card:#171923}
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Tahoma,Arial,sans-serif;
- background:#090909;
- color:#fff;
-}
-header{
- background:#111;
- border-bottom:2px solid #d4af37;
- padding:22px 15px;
- text-align:center;
-}
-.logo{font-size:27px;font-weight:bold;color:#e5bd45}
-header p{color:#bbb;margin-bottom:0}
-.container{max-width:900px;margin:auto;padding:18px}
-.hero{
- background:linear-gradient(135deg,#25200d,#111);
- border:1px solid #b8942e;
- border-radius:15px;
- padding:25px 15px;
- text-align:center;
- margin-bottom:20px;
-}
-.hero h1{color:#f0c64a;font-size:25px}
-.hero p{color:#ddd;line-height:1.8}
-h2{color:#e5bd45;font-size:21px}
-.games{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
-}
-.game{
- background:#171717;
- border:1px solid #49402a;
- border-radius:12px;
- padding:18px 8px;
- text-align:center;
-}
-.game .emoji{font-size:35px}
-.game h3{margin:10px 0;color:#f1ca50}
-.game p{font-size:13px;color:#bbb}
-button{
- background:#d4af37;
- color:#111;
- border:0;
- border-radius:8px;
- padding:11px 18px;
- font-weight:bold;
- cursor:pointer;
-}
-form{
- background:#171717;
- padding:18px;
- border:1px solid #49402a;
- border-radius:12px;
- margin-top:22px;
-}
-input,select{
- width:100%;
- padding:13px;
- margin:8px 0 15px;
- border:1px solid #62532c;
- border-radius:7px;
- background:#090909;
- color:white;
- font-size:15px;
-}
-form button{width:100%;font-size:16px}
-.note{color:#bbb;font-size:13px;line-height:1.8}
-footer{
- text-align:center;
- padding:25px;
- color:#aaa;
- border-top:1px solid #49402a;
- margin-top:30px;
-}
+body{margin:0;background:var(--bg);color:white;font-family:Tahoma,Arial}
+header{padding:23px 17px;background:linear-gradient(130deg,#38290e,#11131a);border-bottom:1px solid #755723}
+nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:bold;color:#ffe09a}
+.logo small{display:block;font-size:11px;color:#bbb;margin-top:5px}
+.wallet{background:var(--gold);color:#17120a;padding:10px 12px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:bold}
+.hero{padding:27px 0 7px}
+.hero h1{font-size:27px;margin:0 0 10px}
+.hero p{font-size:13px;color:#ccc;line-height:1.8}
+main{max-width:1000px;margin:auto;padding:17px}
+.notice{padding:13px;background:#211c11;border:1px solid #705321;border-radius:10px;color:#f4d997;font-size:12px;line-height:1.9;margin-bottom:20px}
+#homeTitle{color:#f5d17d;font-size:19px;margin:22px 0 14px}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.game{background:linear-gradient(145deg,#22232c,#13151c);border:1px solid #45403a;border-radius:15px;overflow:hidden;cursor:pointer;transition:.2s}
+.game:active{transform:scale(.97)}
+.game-art{height:125px;display:grid;place-items:center;font-size:55px;background:linear-gradient(135deg,#493618,#15151a)}
+.game-info{padding:13px}
+.game-info strong{font-size:15px;color:#ffe2a0}
+.game-info small{display:block;color:#aaa;margin-top:7px;font-size:11px}
+#productsPage{display:none}
+.back{border:1px solid #80632d;background:#201b11;color:#f5d17d;border-radius:8px;padding:10px 14px;margin-bottom:17px}
+#gameTitle{font-size:23px;color:#f5d17d;margin:8px 0}
+.section{color:#f3d17f;font-weight:bold;margin:23px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{background:var(--card);border:1px solid #353640;border-radius:12px;padding:13px}
+.name{font-size:14px;font-weight:bold;line-height:1.7}
+.method{font-size:11px;color:#aaa;margin-top:5px}
+.price{color:#ffdf91;font-size:17px;font-weight:bold;margin:13px 0}
+.buy{width:100%;border:0;border-radius:8px;padding:10px;background:linear-gradient(90deg,#bd8b2c,#f5d783);font-weight:bold;color:#17120a}
+.contact{display:block;text-align:center;background:#e6b94d;color:#17120a;padding:15px;border-radius:10px;text-decoration:none;font-weight:bold;margin:25px 0}
+footer{text-align:center;padding:23px;color:#999;border-top:1px solid #333;font-size:12px;line-height:2}
+@media(min-width:650px){.games{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(3,1fr)}.game-art{height:155px}}
 </style>
 </head>
 <body>
-
 <header>
- <div class="logo">👑 متجر ود الراجل</div>
- <p>وجهتك لشحن الألعاب الإلكترونية</p>
+<nav>
+<div class="logo">👑 متجر ود الراجل<small>للألعاب والشحن الرقمي</small></div>
+<a class="wallet" href="https://wa.me/249999004327" target="_blank">تعبئة المحفظة</a>
+</nav>
+<div class="hero">
+<h1>اختر لعبتك <span style="color:#f5d17d">المفضلة</span></h1>
+<p>أهلاً بك في متجر ود الراجل. اختر اللعبة لمشاهدة جميع الباقات والأسعار. الشحن بالـID فقط.</p>
+</div>
 </header>
 
-<main class="container">
- <section class="hero">
-  <h1>مرحباً بك في متجر ود الراجل</h1>
-  <p>اختر لعبتك وباقتك، واستعد لتجربة شحن سهلة.</p>
- </section>
+<main>
+<div class="notice">
+⭐ جميع الأسعار بالجنيه السوداني (ج.س).<br>
+⭐ جميع عروض الشحن بالـID فقط.<br>
+⭐ لا تطلب منا كلمة مرور حساب اللعبة.
+</div>
 
- <h2>🎮 الألعاب المتوفرة</h2>
- <section class="games">
-  <div class="game">
-   <div class="emoji">🔥</div>
-   <h3>Free Fire</h3>
-   <p>جواهر وعضويات</p>
-   <button onclick="chooseGame('Free Fire')">اختر اللعبة</button>
-  </div>
-  <div class="game">
-   <div class="emoji">🎯</div>
-   <h3>PUBG Mobile</h3>
-   <p>شحن شدات UC</p>
-   <button onclick="chooseGame('PUBG Mobile')">اختر اللعبة</button>
-  </div>
-  <div class="game">
-   <div class="emoji">⚽</div>
-   <h3>eFootball</h3>
-   <p>شحن كوينز</p>
-   <button onclick="chooseGame('eFootball')">اختر اللعبة</button>
-  </div>
-  <div class="game">
-   <div class="emoji">🎵</div>
-   <h3>TikTok</h3>
-   <p>شحن عملات</p>
-   <button onclick="chooseGame('TikTok')">اختر اللعبة</button>
-  </div>
- </section>
+<section id="homePage">
+<h2 id="homeTitle">🎮 الألعاب المتوفرة</h2>
+<div class="games">
+<div class="game" onclick="showGame('pubg')">
+<div class="game-art">🎯</div>
+<div class="game-info"><strong>PUBG MOBILE</strong><small>اضغط لمشاهدة الشدات والأسعار</small></div>
+</div>
+<div class="game" onclick="showGame('freefire')">
+<div class="game-art">🔥</div>
+<div class="game-info"><strong>FREE FIRE</strong><small>اضغط لمشاهدة الجواهر والعضويات</small></div>
+</div>
+<div class="game" onclick="showGame('tiktok')">
+<div class="game-art">🎵</div>
+<div class="game-info"><strong>TIKTOK</strong><small>اضغط لمشاهدة العملات والأسعار</small></div>
+</div>
+<div class="game" onclick="showGame('efootball')">
+<div class="game-art">⚽</div>
+<div class="game-info"><strong>eFOOTBALL</strong><small>اضغط لمشاهدة الكوينز والعروض</small></div>
+</div>
+</div>
+</section>
 
- <form onsubmit="sendOrder(event)">
-  <h2>🛒 طلب شحن</h2>
-  <label>اللعبة</label>
-  <select id="game" required>
-   <option value="">اختر اللعبة</option>
-   <option>Free Fire</option>
-   <option>PUBG Mobile</option>
-   <option>eFootball</option>
-   <option>TikTok</option>
-  </select>
+<section id="productsPage">
+<button class="back" onclick="goHome()">← رجوع للألعاب</button>
+<h2 id="gameTitle"></h2>
+<p id="gameDescription" style="color:#aaa;font-size:12px"></p>
+<div id="products"></div>
+</section>
 
-  <label>معرّف اللاعب (ID)</label>
-  <input id="player" type="text" placeholder="أدخل ID اللاعب" required>
-
-  <label>الباقة المطلوبة</label>
-  <input id="package" type="text" placeholder="اكتب اسم الباقة" required>
-
-  <label>رقم التواصل</label>
-  <input id="phone" type="tel" placeholder="رقم الهاتف" required>
-
-  <button type="submit">إرسال الطلب</button>
-  <p class="note">إرسال الطلب لا يعني تنفيذ الشحن أو خصم أي مبلغ. سيتم التواصل معك لتأكيد التفاصيل.</p>
- </form>
+<a class="contact" href="https://wa.me/249999004327" target="_blank">📲 تواصل معنا لتعبئة المحفظة عبر واتساب</a>
+<div class="notice">
+تنبيه: هذه نسخة واجهة عرض. تسجيل الحسابات والمحافظ والشراء وخصم الرصيد ولوحة المدير تحتاج ربطاً آمناً بالخادم وقاعدة البيانات قبل استخدامها فعلياً.
+</div>
 </main>
 
-<footer>
- متجر ود الراجل © 2026
-</footer>
+<footer>متجر ود الراجل © 2026<br>الشحن بالـID فقط</footer>
 
 <script>
-function chooseGame(name){
- document.getElementById('game').value=name;
- document.querySelector('form').scrollIntoView({behavior:'smooth'});
+const games={
+pubg:{
+title:"PUBG MOBILE",
+description:"باقات شدات ببجي - شحن بالـID فقط",
+sections:[["شدات ببجي",[
+["60 شدة",12000],["325 شدة",58500],
+["385 شدة - نصف RP",70200],["660 شدة",117000],
+["720 شدة - RP كامل",128700],["1800 شدة",292500],
+["3850 شدة",585000],["8100 شدة",1150000]
+]]]
+},
+freefire:{
+title:"FREE FIRE",
+description:"جواهر وتصاريح وعضويات - بالـID فقط",
+sections:[
+["باقات الجواهر",[
+["100 جوهرة",12000],["210 جوهرة",24000],
+["310 جوهرة",36000],["520 جوهرة",60000],
+["1060 جوهرة",120000],["2180 جوهرة",240000]
+]],
+["التصاريح والعضويات",[
+["تصريح مستوى 1 - 270 جوهرة",60000],
+["عضوية أسبوعية - 450 جوهرة",29000],
+["عضوية شهرية - 2600 جوهرة",130000]
+]]
+]
+},
+tiktok:{
+title:"TIKTOK",
+description:"عملات تيك توك - بالـID فقط",
+sections:[["باقات العملات",[
+["70 عملة",10000],["140 عملة",20000],
+["350 عملة",50000],["500 عملة",72000],
+["700 عملة",100000],["1000 عملة",143000],
+["1400 عملة",200000],["3500 عملة",500000],
+["7000 عملة",1000000],["10000 عملة",1400000]
+]]]
+},
+efootball:{
+title:"eFOOTBALL",
+description:"كوينز وحزم لاعبين - بالـID فقط",
+sections:[
+["عروض التخفيض",[
+["500 كوينز - عرض",33000],
+["1500 كوينز - عرض",107000],
+["4500 كوينز - عرض",300000]
+]],
+["العروض العادية",[
+["100 كوينز",11000],["300 كوينز",33000],
+["500 كوينز",54000],["1000 كوينز",107000],
+["2000 كوينز",207000],["3000 كوينز",300000],
+["5000 كوينز",488000],["10000 كوينز",925000],
+["15000 كوينز",1375000]
+]],
+["حزم اللاعبين",[
+["حزمة اللاعب سواريز",15000],
+["حزمة الحارس إيكر كاسياس واللاعبين",35000]
+]]
+]
 }
-function sendOrder(event){
- event.preventDefault();
- const game=document.getElementById('game').value;
- const player=document.getElementById('player').value;
- const pack=document.getElementById('package').value;
- const phone=document.getElementById('phone').value;
- alert('تم تجهيز بيانات طلبك. لم يتم تنفيذ الشحن أو حفظ الطلب. نحتاج ربط نظام الطلبات الآمن أولاً.');
+};
+
+function showGame(id){
+const game=games[id];
+if(!game)return;
+document.getElementById("homePage").style.display="none";
+document.getElementById("productsPage").style.display="block";
+document.getElementById("gameTitle").textContent=game.title;
+document.getElementById("gameDescription").textContent=game.description;
+let html="";
+game.sections.forEach(section=>{
+html+='<div class="section">'+section[0]+'</div><div class="grid">';
+section[1].forEach(product=>{
+html+='<div class="card"><div class="name">'+product[0]+'</div><div class="method">شحن بالـID</div><div class="price">'+product[1].toLocaleString("en-US")+' ج.س</div><button class="buy" onclick="chooseProduct(\''+game.title+'\',\''+product[0]+'\','+product[1]+')">اختيار الباقة</button></div>';
+});
+html+='</div>';
+});
+document.getElementById("products").innerHTML=html;
+window.scrollTo(0,0);
+}
+function goHome(){
+document.getElementById("productsPage").style.display="none";
+document.getElementById("homePage").style.display="block";
+window.scrollTo(0,0);
+}
+function chooseProduct(game,product,price){
+alert("اخترت: "+game+"\nالباقة: "+product+"\nالسعر: "+price.toLocaleString("en-US")+" ج.س\n\nنظام تسجيل الدخول والمحفظة والشراء سيُربط في المرحلة التالية.");
 }
 </script>
 </body>
 </html>
-
