@@ -1,1 +1,174 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجر ود الراجل للألعاب</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:#090909;
+ color:#fff;
+}
+header{
+ background:#111;
+ border-bottom:2px solid #d4af37;
+ padding:22px 15px;
+ text-align:center;
+}
+.logo{font-size:27px;font-weight:bold;color:#e5bd45}
+header p{color:#bbb;margin-bottom:0}
+.container{max-width:900px;margin:auto;padding:18px}
+.hero{
+ background:linear-gradient(135deg,#25200d,#111);
+ border:1px solid #b8942e;
+ border-radius:15px;
+ padding:25px 15px;
+ text-align:center;
+ margin-bottom:20px;
+}
+.hero h1{color:#f0c64a;font-size:25px}
+.hero p{color:#ddd;line-height:1.8}
+h2{color:#e5bd45;font-size:21px}
+.games{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.game{
+ background:#171717;
+ border:1px solid #49402a;
+ border-radius:12px;
+ padding:18px 8px;
+ text-align:center;
+}
+.game .emoji{font-size:35px}
+.game h3{margin:10px 0;color:#f1ca50}
+.game p{font-size:13px;color:#bbb}
+button{
+ background:#d4af37;
+ color:#111;
+ border:0;
+ border-radius:8px;
+ padding:11px 18px;
+ font-weight:bold;
+ cursor:pointer;
+}
+form{
+ background:#171717;
+ padding:18px;
+ border:1px solid #49402a;
+ border-radius:12px;
+ margin-top:22px;
+}
+input,select{
+ width:100%;
+ padding:13px;
+ margin:8px 0 15px;
+ border:1px solid #62532c;
+ border-radius:7px;
+ background:#090909;
+ color:white;
+ font-size:15px;
+}
+form button{width:100%;font-size:16px}
+.note{color:#bbb;font-size:13px;line-height:1.8}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#aaa;
+ border-top:1px solid #49402a;
+ margin-top:30px;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">👑 متجر ود الراجل</div>
+ <p>وجهتك لشحن الألعاب الإلكترونية</p>
+</header>
+
+<main class="container">
+ <section class="hero">
+  <h1>مرحباً بك في متجر ود الراجل</h1>
+  <p>اختر لعبتك وباقتك، واستعد لتجربة شحن سهلة.</p>
+ </section>
+
+ <h2>🎮 الألعاب المتوفرة</h2>
+ <section class="games">
+  <div class="game">
+   <div class="emoji">🔥</div>
+   <h3>Free Fire</h3>
+   <p>جواهر وعضويات</p>
+   <button onclick="chooseGame('Free Fire')">اختر اللعبة</button>
+  </div>
+  <div class="game">
+   <div class="emoji">🎯</div>
+   <h3>PUBG Mobile</h3>
+   <p>شحن شدات UC</p>
+   <button onclick="chooseGame('PUBG Mobile')">اختر اللعبة</button>
+  </div>
+  <div class="game">
+   <div class="emoji">⚽</div>
+   <h3>eFootball</h3>
+   <p>شحن كوينز</p>
+   <button onclick="chooseGame('eFootball')">اختر اللعبة</button>
+  </div>
+  <div class="game">
+   <div class="emoji">🎵</div>
+   <h3>TikTok</h3>
+   <p>شحن عملات</p>
+   <button onclick="chooseGame('TikTok')">اختر اللعبة</button>
+  </div>
+ </section>
+
+ <form onsubmit="sendOrder(event)">
+  <h2>🛒 طلب شحن</h2>
+  <label>اللعبة</label>
+  <select id="game" required>
+   <option value="">اختر اللعبة</option>
+   <option>Free Fire</option>
+   <option>PUBG Mobile</option>
+   <option>eFootball</option>
+   <option>TikTok</option>
+  </select>
+
+  <label>معرّف اللاعب (ID)</label>
+  <input id="player" type="text" placeholder="أدخل ID اللاعب" required>
+
+  <label>الباقة المطلوبة</label>
+  <input id="package" type="text" placeholder="اكتب اسم الباقة" required>
+
+  <label>رقم التواصل</label>
+  <input id="phone" type="tel" placeholder="رقم الهاتف" required>
+
+  <button type="submit">إرسال الطلب</button>
+  <p class="note">إرسال الطلب لا يعني تنفيذ الشحن أو خصم أي مبلغ. سيتم التواصل معك لتأكيد التفاصيل.</p>
+ </form>
+</main>
+
+<footer>
+ متجر ود الراجل © 2026
+</footer>
+
+<script>
+function chooseGame(name){
+ document.getElementById('game').value=name;
+ document.querySelector('form').scrollIntoView({behavior:'smooth'});
+}
+function sendOrder(event){
+ event.preventDefault();
+ const game=document.getElementById('game').value;
+ const player=document.getElementById('player').value;
+ const pack=document.getElementById('package').value;
+ const phone=document.getElementById('phone').value;
+ alert('تم تجهيز بيانات طلبك. لم يتم تنفيذ الشحن أو حفظ الطلب. نحتاج ربط نظام الطلبات الآمن أولاً.');
+}
+</script>
+</body>
+</html>
+
