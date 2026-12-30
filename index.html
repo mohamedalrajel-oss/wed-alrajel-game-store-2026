@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -7,46 +6,169 @@
 <title>متجر ود الراجل</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif;text-align:center}
-header{background:#151515;padding:20px;border-bottom:2px solid #edbd55}
-.logo{width:120px;height:120px;object-fit:contain;border-radius:50%;margin:10px auto}
+body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif}
+header{text-align:center;padding:24px 12px;background:#151515;border-bottom:2px solid #edbd55}
+.logo{font-size:55px}
 h1{color:#edbd55;margin:8px}
-nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:15px}
-button{background:#edbd55;color:#111;border:0;border-radius:9px;padding:12px 18px;font-weight:bold;cursor:pointer}
-main{padding:20px}
-.games{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:500px;margin:20px auto}
-.game{background:#191919;border:1px solid #edbd55;border-radius:14px;padding:22px 8px;font-size:18px}
-.game span{display:block;font-size:35px;margin-bottom:10px}
-.note{color:#bbb;font-size:14px}
+header p{color:#ccc;margin:6px}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:14px;background:#101010}
+button{border:0;border-radius:9px;padding:12px 16px;background:#edbd55;color:#111;font-weight:bold;cursor:pointer}
+button:active{opacity:.7}
+main{max-width:750px;margin:auto;padding:16px}
+h2{color:#edbd55;text-align:center}
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.game{background:#191919;border:1px solid #edbd55;border-radius:14px;padding:20px 8px;text-align:center;cursor:pointer}
+.game .emoji{font-size:38px;display:block;margin-bottom:10px}
+.game:hover{background:#292317}
+.product{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#191919;border:1px solid #444;border-radius:10px;padding:13px;margin:9px 0}
+.price{color:#edbd55;font-weight:bold;white-space:nowrap}
+.small{color:#aaa;text-align:center;font-size:13px}
+.back{background:#333;color:white;margin:12px 0}
+.hidden{display:none}
+footer{text-align:center;color:#888;padding:20px}
 </style>
 </head>
 <body>
+
 <header>
-<img class="logo" src="logo.png" alt="متجر ود الراجل">
+<div class="logo">🎮</div>
 <h1>متجر ود الراجل</h1>
 <p>WAD ALRAJEL CENTER</p>
 <p>شحن الألعاب الإلكترونية</p>
 </header>
+
 <nav>
-<button onclick="show('الرئيسية')">الرئيسية</button>
-<button onclick="show('الألعاب')">الألعاب</button>
-<button onclick="show('طلباتي')">طلباتي</button>
-<button onclick="show('حسابي')">حسابي</button>
+<button onclick="home()">الرئيسية</button>
+<button onclick="showGames()">الألعاب</button>
+<button onclick="showPage('orders')">طلباتي</button>
+<button onclick="showPage('account')">حسابي</button>
 </nav>
+
 <main>
-<h2 id="heading">مرحباً بك في متجر ود الراجل</h2>
-<p class="note">اختر اللعبة لعرض خدمات الشحن</p>
+<section id="home">
+<h2>مرحباً بك في متجر ود الراجل</h2>
+<p class="small">اختر اللعبة لعرض الباقات والأسعار</p>
 <div class="games">
-<div class="game" onclick="show('فري فاير')"><span>💎</span>فري فاير</div>
-<div class="game" onclick="show('ببجي موبايل')"><span>🎮</span>ببجي موبايل</div>
-<div class="game" onclick="show('تيك توك')"><span>🪙</span>عملات تيك توك</div>
-<div class="game" onclick="show('إي فوتبول')"><span>⚽</span>إي فوتبول</div>
+<div class="game" onclick="openGame('ff')"><span class="emoji">💎</span>فري فاير</div>
+<div class="game" onclick="openGame('pubg')"><span class="emoji">🎯</span>ببجي موبايل</div>
+<div class="game" onclick="openGame('tiktok')"><span class="emoji">🪙</span>عملات تيك توك</div>
+<div class="game" onclick="openGame('efootball')"><span class="emoji">⚽</span>إي فوتبول</div>
 </div>
-<p class="note">حسابات العملاء والمحفظة قيد الربط بخادم آمن.</p>
+</section>
+
+<section id="catalog" class="hidden">
+<button class="back" onclick="showGames()">رجوع للألعاب</button>
+<h2 id="gameTitle"></h2>
+<div id="products"></div>
+<p class="small">هذه قائمة عرض تجريبية للأسعار فقط.</p>
+</section>
+
+<section id="orders" class="hidden">
+<h2>طلباتي</h2>
+<p class="small">لا توجد طلبات محفوظة في هذه النسخة التجريبية.</p>
+</section>
+
+<section id="account" class="hidden">
+<h2>حسابي</h2>
+<div class="product"><span>الرصيد</span><span class="price">غير متاح حالياً</span></div>
+<p class="small">الحسابات والمحفظة تحتاج إلى خادم آمن وقاعدة بيانات.</p>
+</section>
 </main>
+
+<footer>متجر ود الراجل © 2026</footer>
+
 <script>
-function show(name){
-document.getElementById('heading').textContent=name;
+const games = {
+ff:{
+title:"💎 فري فاير",
+items:[
+["100 جوهرة","12,000"],
+["210 جوهرة","24,000"],
+["310 جوهرة","36,000"],
+["520 جوهرة","60,000"],
+["1060 جوهرة","120,000"],
+["2180 جوهرة","240,000"],
+["تصريح المستوى الأول - 1270 جوهرة","60,000"],
+["عضوية أسبوعية - 450 جوهرة","29,000"],
+["عضوية شهرية - 2600 جوهرة","130,000"]
+]},
+pubg:{
+title:"🎯 ببجي موبايل",
+items:[
+["60 UC","12,000"],
+["325 UC","58,500"],
+["385 UC - نصف RP","70,200"],
+["660 UC","117,000"],
+["720 UC - كامل RP","128,700"],
+["1800 UC","292,500"],
+["3850 UC","585,000"],
+["8100 UC","1,150,000"]
+]},
+tiktok:{
+title:"🪙 عملات تيك توك",
+items:[
+["70 عملة","10,000"],
+["140 عملة","20,000"],
+["350 عملة","50,000"],
+["500 عملة","72,000"],
+["700 عملة","100,000"],
+["1000 عملة","143,000"],
+["1400 عملة","200,000"],
+["3500 عملة","500,000"],
+["7000 عملة","1,000,000"],
+["10000 عملة","1,400,000"]
+]},
+efootball:{
+title:"⚽ إي فوتبول",
+items:[
+["500 كوينز","33,000"],
+["1500 كوينز","107,000"],
+["4500 كوينز","300,000"],
+["100 كوينز عادي","11,000"],
+["300 كوينز عادي","33,000"],
+["500 كوينز عادي","54,000"],
+["1000 كوينز عادي","107,000"],
+["2000 كوينز عادي","207,000"],
+["3000 كوينز عادي","300,000"],
+["5000 كوينز عادي","488,000"],
+["10000 كوينز عادي","925,000"],
+["15000 كوينز عادي","1,375,000"],
+["باقة سواريز","15,000"],
+["إيكر كاسياس ولاعبين","35,000"]
+]}
+};
+
+function hideAll(){
+["home","catalog","orders","account"].forEach(id=>{
+document.getElementById(id).classList.add("hidden");
+});
+}
+function home(){
+hideAll();
+document.getElementById("home").classList.remove("hidden");
+}
+function showGames(){home()}
+function showPage(page){
+hideAll();
+document.getElementById(page).classList.remove("hidden");
+}
+function openGame(id){
+hideAll();
+document.getElementById("catalog").classList.remove("hidden");
+document.getElementById("gameTitle").textContent=games[id].title;
+const area=document.getElementById("products");
+area.innerHTML="";
+games[id].items.forEach(item=>{
+const div=document.createElement("div");
+div.className="product";
+const name=document.createElement("span");
+name.textContent=item[0];
+const price=document.createElement("span");
+price.className="price";
+price.textContent=item[1]+" ج.س";
+div.append(name,price);
+area.appendChild(div);
+});
 }
 </script>
 </body>
