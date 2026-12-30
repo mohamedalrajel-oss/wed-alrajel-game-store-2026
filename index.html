@@ -1,64 +1,53 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجر ود الراجل</title>
 <style>
-.game-products {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  direction: rtl;
-}
-.game-card {
-  background: #171717;
-  border: 1px solid #b88b28;
-  border-radius: 14px;
-  padding: 12px;
-  text-align: center;
-  color: white;
-}
-.game-card img {
-  width: 100%;
-  height: 125px;
-  object-fit: contain;
-  border-radius: 10px;
-  background: #222;
-}
-.game-card h3 {
-  color: #f4c542;
-  margin: 10px 0 5px;
-}
-.game-card p {
-  color: #ddd;
-  font-size: 14px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif;text-align:center}
+header{background:#151515;padding:20px;border-bottom:2px solid #edbd55}
+.logo{width:120px;height:120px;object-fit:contain;border-radius:50%;margin:10px auto}
+h1{color:#edbd55;margin:8px}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:15px}
+button{background:#edbd55;color:#111;border:0;border-radius:9px;padding:12px 18px;font-weight:bold;cursor:pointer}
+main{padding:20px}
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:500px;margin:20px auto}
+.game{background:#191919;border:1px solid #edbd55;border-radius:14px;padding:22px 8px;font-size:18px}
+.game span{display:block;font-size:35px;margin-bottom:10px}
+.note{color:#bbb;font-size:14px}
 </style>
-
-<div class="game-products">
-
-  <div class="game-card">
-    <img src="images/freefire-diamonds.png"
-         alt="جواهر فري فاير">
-    <h3>فري فاير</h3>
-    <p>جواهر Free Fire 💎</p>
-  </div>
-
-  <div class="game-card">
-    <img src="images/pubg-uc.png"
-         alt="شدات ببجي">
-    <h3>ببجي موبايل</h3>
-    <p>شدات UC</p>
-  </div>
-
-  <div class="game-card">
-    <img src="images/tiktok-coins.png"
-         alt="عملات تيك توك">
-    <h3>تيك توك</h3>
-    <p>عملات TikTok</p>
-  </div>
-
-  <div class="game-card">
-    <img src="images/efootball-coins.png"
-         alt="كوينز إي فوتبول">
-    <h3>إي فوتبول</h3>
-    <p>كوينز eFootball</p>
-  </div>
-
+</head>
+<body>
+<header>
+<img class="logo" src="logo.png" alt="متجر ود الراجل">
+<h1>متجر ود الراجل</h1>
+<p>WAD ALRAJEL CENTER</p>
+<p>شحن الألعاب الإلكترونية</p>
+</header>
+<nav>
+<button onclick="show('الرئيسية')">الرئيسية</button>
+<button onclick="show('الألعاب')">الألعاب</button>
+<button onclick="show('طلباتي')">طلباتي</button>
+<button onclick="show('حسابي')">حسابي</button>
+</nav>
+<main>
+<h2 id="heading">مرحباً بك في متجر ود الراجل</h2>
+<p class="note">اختر اللعبة لعرض خدمات الشحن</p>
+<div class="games">
+<div class="game" onclick="show('فري فاير')"><span>💎</span>فري فاير</div>
+<div class="game" onclick="show('ببجي موبايل')"><span>🎮</span>ببجي موبايل</div>
+<div class="game" onclick="show('تيك توك')"><span>🪙</span>عملات تيك توك</div>
+<div class="game" onclick="show('إي فوتبول')"><span>⚽</span>إي فوتبول</div>
 </div>
+<p class="note">حسابات العملاء والمحفظة قيد الربط بخادم آمن.</p>
+</main>
+<script>
+function show(name){
+document.getElementById('heading').textContent=name;
+}
+</script>
+</body>
+</html>
